@@ -159,9 +159,10 @@
   }
   .card .tel:hover{color:var(--mint-deep);text-decoration:underline}
   .card .tel.empty{color:#B0473A;font-family:inherit;font-size:14px;font-weight:600}
+  .copies{flex:none;display:flex;flex-direction:column;gap:6px}
   .copy{
-    flex:none;min-width:56px;height:44px;padding:0 12px;
-    font:inherit;font-size:13px;font-weight:700;color:var(--mint-deep);
+    flex:none;min-width:86px;height:36px;padding:0 10px;
+    font:inherit;font-size:12.5px;font-weight:700;color:var(--mint-deep);white-space:nowrap;
     background:#fff;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;
   }
   .copy:hover{border-color:var(--mint);background:var(--mint-soft)}
@@ -462,6 +463,25 @@ function fullText(d){
   return L.join("\n");
 }
 
+/* 담당자 한 명의 안내 문구 — "전체 정보 복사" 형식에서 그 사람 부분만 */
+function infoText(d, i){
+  var r = rowsFor(d)[i];
+  var L = [];
+  L.push("📍 " + d.a + " - " + d.b);
+  L.push("");
+  if (r.cls === "mgr"){
+    L.push("【담당 " + MANAGER_TITLE + "】");
+    L.push("· " + r.name + ": " + (r.tel || "(연락처 확인 중)") + (r.note ? " (" + r.note + ")" : ""));
+    if (r.kakao){
+      L.push("· " + r.name + " " + MANAGER_TITLE + " 카카오톡 친구추가");
+      L.push(r.kakao);
+    }
+  } else {
+    L.push("【" + r.name + " " + r.role + "】 " + r.tel);
+  }
+  return L.join("\n");
+}
+
 function renderResult(d){
   current = d;
   var html = '<div class="result">' +
@@ -481,7 +501,10 @@ function renderResult(d){
           ? '<a class="tel" href="tel:' + esc(r.tel.replace(/-/g,"")) + '">' + esc(r.tel) + '</a>'
           : '<span class="tel empty">연락처 미등록</span>') +
       '</div>' +
-      '<button class="copy" type="button" data-i="' + i + '"' + (has ? "" : " disabled") + '>복사</button>' +
+      '<div class="copies">' +
+        '<button class="copy" type="button" data-i="' + i + '"' + (has ? "" : " disabled") + '>번호만 복사</button>' +
+        '<button class="copy copy-info" type="button" data-i="' + i + '"' + (has ? "" : " disabled") + '>정보 복사</button>' +
+      '</div>' +
     '</div>';
   });
 
@@ -507,8 +530,9 @@ function renderResult(d){
 
   box.querySelectorAll(".copy").forEach(function(btn){
     btn.addEventListener("click", function(){
-      var r = rowsFor(current)[+btn.dataset.i];
-      copyText(r.tel, r.name + " " + r.role + " 번호를");
+      var i = +btn.dataset.i, r = rowsFor(current)[i];
+      if (btn.classList.contains("copy-info")) copyText(infoText(current, i), r.name + " " + r.role + " 안내 문구를");
+      else copyText(r.tel, r.name + " " + r.role + " 번호를");
     });
   });
   document.getElementById("copyAll").addEventListener("click", function(){
