@@ -451,13 +451,13 @@ function fullText(d){
   var L = [];
   L.push("\uD83D\uDCCD " + d.a + " - " + d.b);
   L.push("");
-  L.push("\u3010" + lead.name + " " + lead.role + "\u3011 " + lead.tel);
-  L.push("\u3010" + deputy.name + " " + deputy.role + "\u3011 " + deputy.tel);
+  L.push("📱" + lead.name + " " + lead.role + " " + lead.tel);
+  L.push("📱" + deputy.name + " " + deputy.role + " " + deputy.tel);
   L.push("");
-  L.push("\u3010담당 " + MANAGER_TITLE + "\u3011");
-  L.push("\u00B7 " + mgr.name + ": " + (mgr.tel || "(연락처 확인 중)") + (mgr.note ? " (" + mgr.note + ")" : ""));
+  L.push("✅ 담당 " + MANAGER_TITLE);
+  L.push("📱" + mgr.name + " " + MANAGER_TITLE + " " + (mgr.tel || "(연락처 확인 중)") + (mgr.note ? " (" + mgr.note + ")" : ""));
   if (mgr.kakao){
-    L.push("\u00B7 " + mgr.name + " " + MANAGER_TITLE + " 카카오톡 친구추가");
+    L.push("▪ 카카오톡 친구추가");
     L.push(mgr.kakao);
   }
   return L.join("\n");
@@ -470,14 +470,14 @@ function infoText(d, i){
   L.push("📍 " + d.a + " - " + d.b);
   L.push("");
   if (r.cls === "mgr"){
-    L.push("【담당 " + MANAGER_TITLE + "】");
-    L.push("· " + r.name + ": " + (r.tel || "(연락처 확인 중)") + (r.note ? " (" + r.note + ")" : ""));
+    L.push("✅ 담당 " + MANAGER_TITLE);
+    L.push("📱" + r.name + " " + MANAGER_TITLE + " " + (r.tel || "(연락처 확인 중)") + (r.note ? " (" + r.note + ")" : ""));
     if (r.kakao){
-      L.push("· " + r.name + " " + MANAGER_TITLE + " 카카오톡 친구추가");
+      L.push("▪ 카카오톡 친구추가");
       L.push(r.kakao);
     }
   } else {
-    L.push("【" + r.name + " " + r.role + "】 " + r.tel);
+    L.push("📱" + r.name + " " + r.role + " " + r.tel);
   }
   return L.join("\n");
 }
